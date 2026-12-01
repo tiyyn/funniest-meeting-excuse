@@ -9,10 +9,13 @@ rewards. The program checks the line against the gate (UTF-8 text,
 1 to 140 characters, not only whitespace, a single line) and writes
 it to entry.txt in the output folder.
 
-Usage: python3 main.py --output out
+Usage: python3 main.py [--output out]
+With no arguments it writes to MAKEFUN_OUTPUT_DIR, or /output when
+that is unset, which is how the grader runs it: python3 -P -s main.py
 """
 
 import argparse
+import os
 from pathlib import Path
 
 EXCUSE = (
@@ -72,10 +75,10 @@ def emit(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", required=True, help="folder to write entry.txt into"
+        "--output", default=None, help="folder to write entry.txt into; without it, MAKEFUN_OUTPUT_DIR, else /output"
     )
     args = parser.parse_args()
-    emit(Path(args.output))
+    emit(Path(args.output or os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"))
 
 
 if __name__ == "__main__":
